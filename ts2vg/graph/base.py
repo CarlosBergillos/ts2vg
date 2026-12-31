@@ -1,28 +1,29 @@
 from dataclasses import dataclass
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
+from numpy.typing import ArrayLike
 
-from typing import Any, Literal, Self, TypeAlias, cast, overload
+from typing import Any, Final, Literal, Self, cast, overload
 
 from ts2vg.graph.summary import simple_summary
+from ts2vg.graph.types import (
+    EdgeList,
+    Float64Vector,
+    IgraphGraphType,
+    IndexVector,
+    NetworkxGraphType,
+    SnapGraphType,
+    UInt32Vector,
+    UnweightedEdgeList,
+    WeightedEdgeList,
+)
 
-
-# use TypeAlias in Python >= 3.10
-IgraphGraphType = Any  # igraph.Graph
-NetworkxGraphType = Any  # networkx.Graph
-SnapGraphType = Any  # Union[snap.TUNGraph, snap.TNGraph]
-UnweightedEdgeList: TypeAlias = list[tuple[int, int]]
-WeightedEdgeList: TypeAlias = list[tuple[int, int, float]]
-EdgeList: TypeAlias = UnweightedEdgeList | WeightedEdgeList
-
-
-_DIRECTED_OPTIONS: dict[str | None, int] = {
+_DIRECTED_OPTIONS: Final[dict[str | None, int]] = {
     None: 0,
     "left_to_right": 1,
     "top_to_bottom": 2,
 }
 
-_WEIGHTED_OPTIONS: dict[str | None, int] = {
+_WEIGHTED_OPTIONS: Final[dict[str | None, int]] = {
     None: 0,
     "distance": 1,
     "sq_distance": 2,
@@ -50,18 +51,18 @@ class _BuildResult:
     n_vertices: int
     n_edges: int
     edges: EdgeList
-    degrees: NDArray[np.uint32]
-    degrees_in: NDArray[np.uint32]
-    degrees_out: NDArray[np.uint32]
+    degrees: UInt32Vector
+    degrees_in: UInt32Vector
+    degrees_out: UInt32Vector
 
 
 @dataclass(frozen=True)
 class _BuildResultOnlyDegrees:
     n_vertices: int
     n_edges: int
-    degrees: NDArray[np.uint32]
-    degrees_in: NDArray[np.uint32]
-    degrees_out: NDArray[np.uint32]
+    degrees: UInt32Vector
+    degrees_in: UInt32Vector
+    degrees_out: UInt32Vector
 
 
 class VG:
@@ -84,10 +85,10 @@ class VG:
         max_weight: float | None = None,
         penetrable_limit: int = 0,
     ):
-        self.ts: NDArray[np.float64] | None = None
+        self.ts: Float64Vector | None = None
         """1D array of the time series. ``None`` if the graph has not been built yet."""
 
-        self.xs: NDArray[np.float64] | None = None
+        self.xs: Float64Vector | None = None
         """1D array of the X coordinates of the time series. ``None`` if the graph has not been built yet."""
 
         if directed not in _DIRECTED_OPTIONS:
@@ -130,12 +131,12 @@ class VG:
     def _validate_is_built(self, allow_degrees_only: bool = False) -> None:
         if self._result is None:
             raise NotBuiltError(
-                "Visibility graph has has not been built, call '.build(...)' first."
+                "Visibility graph is not built, call '.build(...)' first."
             )
 
         if not allow_degrees_only and isinstance(self._result, _BuildResultOnlyDegrees):
             raise NotBuiltError(
-                "Visibility graph has been built with only_degrees=True, edges are not available."
+                "Visibility graph is built with only_degrees=True, edges are not available."
             )
 
     def build(
@@ -311,7 +312,7 @@ class VG:
         return [weight for (_, _, weight) in cast(WeightedEdgeList, self.edges)]
 
     @property
-    def degrees(self) -> NDArray[np.uint32]:
+    def degrees(self) -> UInt32Vector:
         """
         Degree sequence of the graph.
 
@@ -323,21 +324,21 @@ class VG:
         return self._result.degrees
 
     @property
-    def degrees_in(self) -> NDArray[np.uint32]:
+    def degrees_in(self) -> UInt32Vector:
         self._validate_is_built(allow_degrees_only=True)
         assert isinstance(self._result, (_BuildResult, _BuildResultOnlyDegrees))
 
         return self._result.degrees_in
 
     @property
-    def degrees_out(self) -> NDArray[np.uint32]:
+    def degrees_out(self) -> UInt32Vector:
         self._validate_is_built(allow_degrees_only=True)
         assert isinstance(self._result, (_BuildResult, _BuildResultOnlyDegrees))
 
         return self._result.degrees_out
 
     @property
-    def degree_counts(self) -> tuple[NDArray, NDArray[np.intp]]:
+    def degree_counts(self) -> tuple[UInt32Vector, IndexVector]:
         """
         Degree counts of the graph.
 
@@ -351,7 +352,7 @@ class VG:
         return ks, cs
 
     @property
-    def degree_distribution(self) -> tuple[NDArray, NDArray[np.floating]]:
+    def degree_distribution(self) -> tuple[UInt32Vector, Float64Vector]:
         """
         Degree distribution of the graph.
 
@@ -370,7 +371,10 @@ class VG:
         triangle: Literal["lower", "upper", "both"] = "both",
         use_weights: bool = False,
         no_weight_value: float = np.nan,
-    ) -> NDArray[np.uint32] | NDArray[np.float64]:
+    ) -> (
+        np.ndarray[tuple[int, int], np.dtype[np.uint32]]
+        | np.ndarray[tuple[int, int], np.dtype[np.float64]]
+    ):
         """
         Adjacency matrix of the graph.
 
@@ -568,5 +572,5 @@ class VG:
 
     def _compute_graph(
         self, only_degrees: bool
-    ) -> tuple[EdgeList, NDArray[np.uint32], NDArray[np.uint32]]:
+    ) -> tuple[EdgeList, UInt32Vector, UInt32Vector]:
         raise NotImplementedError()
