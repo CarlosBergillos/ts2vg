@@ -1,19 +1,20 @@
 import argparse
 from pathlib import Path
+from typing import Final
 
 import numpy as np
 
 from ts2vg import NaturalVG, HorizontalVG
 from ts2vg.graph.base import _DIRECTED_OPTIONS, _WEIGHTED_OPTIONS, VG
 
-_OUTPUT_MODES: dict[str, str] = {
+_OUTPUT_MODES: Final[dict[str, str]] = {
     "el": "edge list",
     "ds": "degree sequence",
     "dd": "degree distribution",
     "dc": "degree counts",
 }
 
-_GRAPH_TYPES: dict[str, type[VG]] = {
+_GRAPH_TYPES: Final[dict[str, type[VG]]] = {
     "natural": NaturalVG,
     "horizontal": HorizontalVG,
 }
