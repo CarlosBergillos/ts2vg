@@ -4,17 +4,17 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from fixtures import *
 import ts2vg
+from ts2vg.graph.types import Float64Vector
 from naive_implementations import natural_visibility_graph as naive_nvg
 
 
-def test_negative_parametric(sample_ts):
+def test_negative_parametric(sample_ts: list[float]) -> None:
     with pytest.raises(ValueError):
-        ts2vg.NaturalVG(penetrable_limit=-1).build(sample_ts)
+        ts2vg.NaturalVG(penetrable_limit=-1)
 
 
-def test_penetrable_0(sample_ts):
+def test_penetrable_0(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=0)
     out_got = vg.build(sample_ts).edges
 
@@ -28,7 +28,7 @@ def test_penetrable_0(sample_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1(sample_ts):
+def test_penetrable_1(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -43,7 +43,7 @@ def test_penetrable_1(sample_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1_2(sample_ts_2):
+def test_penetrable_1_2(sample_ts_2: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(sample_ts_2).edges
 
@@ -89,7 +89,7 @@ def test_penetrable_1_2(sample_ts_2):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_2(sample_ts):
+def test_penetrable_2(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=2)
     out_got = vg.build(sample_ts).edges
 
@@ -105,7 +105,7 @@ def test_penetrable_2(sample_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_3(sample_ts):
+def test_penetrable_3(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=3)
     out_got = vg.build(sample_ts).edges
 
@@ -121,7 +121,7 @@ def test_penetrable_3(sample_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1_white_noise(white_noise_ts):
+def test_penetrable_1_white_noise(white_noise_ts: Float64Vector) -> None:
     ts = white_noise_ts
     xs = list(range(len(ts)))
 
@@ -134,7 +134,7 @@ def test_penetrable_1_white_noise(white_noise_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_3_white_noise(white_noise_ts):
+def test_penetrable_3_white_noise(white_noise_ts: Float64Vector) -> None:
     ts = white_noise_ts
     xs = list(range(len(ts)))
 
@@ -147,7 +147,7 @@ def test_penetrable_3_white_noise(white_noise_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1_brownian_motion(brownian_motion_ts):
+def test_penetrable_1_brownian_motion(brownian_motion_ts: Float64Vector) -> None:
     ts = brownian_motion_ts
     xs = list(range(len(ts)))
 
@@ -160,7 +160,7 @@ def test_penetrable_1_brownian_motion(brownian_motion_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_3_brownian_motion(brownian_motion_ts):
+def test_penetrable_3_brownian_motion(brownian_motion_ts: Float64Vector) -> None:
     ts = brownian_motion_ts
     xs = list(range(len(ts)))
 
@@ -173,7 +173,7 @@ def test_penetrable_3_brownian_motion(brownian_motion_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1_ltr(sample_ts):
+def test_penetrable_1_ltr(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="left_to_right", penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -188,8 +188,10 @@ def test_penetrable_1_ltr(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="distance", penetrable_limit=1)
+def test_penetrable_1_ltr_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -203,8 +205,10 @@ def test_penetrable_1_ltr_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_sq_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="sq_distance", penetrable_limit=1)
+def test_penetrable_1_ltr_sq_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="sq_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -218,8 +222,10 @@ def test_penetrable_1_ltr_sq_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_v_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="v_distance", penetrable_limit=1)
+def test_penetrable_1_ltr_v_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="v_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -233,8 +239,10 @@ def test_penetrable_1_ltr_v_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_abs_v_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="abs_v_distance", penetrable_limit=1)
+def test_penetrable_1_ltr_abs_v_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="abs_v_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -248,8 +256,10 @@ def test_penetrable_1_ltr_abs_v_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_h_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="h_distance", penetrable_limit=1)
+def test_penetrable_1_ltr_h_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="h_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -263,8 +273,10 @@ def test_penetrable_1_ltr_h_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_abs_h_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="abs_h_distance", penetrable_limit=1)
+def test_penetrable_1_ltr_abs_h_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="abs_h_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -278,7 +290,7 @@ def test_penetrable_1_ltr_abs_h_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_slope(sample_ts):
+def test_penetrable_1_ltr_slope(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="left_to_right", weighted="slope", penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -293,8 +305,10 @@ def test_penetrable_1_ltr_slope(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_abs_slope(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="abs_slope", penetrable_limit=1)
+def test_penetrable_1_ltr_abs_slope(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="abs_slope", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -308,7 +322,7 @@ def test_penetrable_1_ltr_abs_slope(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_angle(sample_ts):
+def test_penetrable_1_ltr_angle(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="left_to_right", weighted="angle", penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -323,8 +337,10 @@ def test_penetrable_1_ltr_angle(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ltr_abs_angle(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="abs_angle", penetrable_limit=1)
+def test_penetrable_1_ltr_abs_angle(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="abs_angle", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -338,8 +354,10 @@ def test_penetrable_1_ltr_abs_angle(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_0_ltr_num_penetrations(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="num_penetrations", penetrable_limit=0)
+def test_penetrable_0_ltr_num_penetrations(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="num_penetrations", penetrable_limit=0
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -352,8 +370,10 @@ def test_penetrable_0_ltr_num_penetrations(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_2_ltr_num_penetrations(sample_ts):
-    vg = ts2vg.NaturalVG(directed="left_to_right", weighted="num_penetrations", penetrable_limit=2)
+def test_penetrable_2_ltr_num_penetrations(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="left_to_right", weighted="num_penetrations", penetrable_limit=2
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -368,7 +388,7 @@ def test_penetrable_2_ltr_num_penetrations(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb(sample_ts):
+def test_penetrable_1_ttb(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="top_to_bottom", penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -383,8 +403,10 @@ def test_penetrable_1_ttb(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="distance", penetrable_limit=1)
+def test_penetrable_1_ttb_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -398,8 +420,10 @@ def test_penetrable_1_ttb_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_sq_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="sq_distance", penetrable_limit=1)
+def test_penetrable_1_ttb_sq_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="sq_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -413,8 +437,10 @@ def test_penetrable_1_ttb_sq_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_v_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="v_distance", penetrable_limit=1)
+def test_penetrable_1_ttb_v_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="v_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -428,8 +454,10 @@ def test_penetrable_1_ttb_v_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_abs_v_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="abs_v_distance", penetrable_limit=1)
+def test_penetrable_1_ttb_abs_v_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="abs_v_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -443,8 +471,10 @@ def test_penetrable_1_ttb_abs_v_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_h_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="h_distance", penetrable_limit=1)
+def test_penetrable_1_ttb_h_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="h_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -458,8 +488,10 @@ def test_penetrable_1_ttb_h_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_abs_h_distance(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="abs_h_distance", penetrable_limit=1)
+def test_penetrable_1_ttb_abs_h_distance(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="abs_h_distance", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -473,7 +505,7 @@ def test_penetrable_1_ttb_abs_h_distance(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_slope(sample_ts):
+def test_penetrable_1_ttb_slope(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="slope", penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -488,8 +520,10 @@ def test_penetrable_1_ttb_slope(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_abs_slope(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="abs_slope", penetrable_limit=1)
+def test_penetrable_1_ttb_abs_slope(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="abs_slope", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -503,7 +537,7 @@ def test_penetrable_1_ttb_abs_slope(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_angle(sample_ts):
+def test_penetrable_1_ttb_angle(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="angle", penetrable_limit=1)
     out_got = vg.build(sample_ts).edges
 
@@ -518,8 +552,10 @@ def test_penetrable_1_ttb_angle(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_ttb_abs_angle(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="abs_angle", penetrable_limit=1)
+def test_penetrable_1_ttb_abs_angle(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="abs_angle", penetrable_limit=1
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -533,8 +569,10 @@ def test_penetrable_1_ttb_abs_angle(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_0_ttb_num_penetrations(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="num_penetrations", penetrable_limit=0)
+def test_penetrable_0_ttb_num_penetrations(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="num_penetrations", penetrable_limit=0
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -547,8 +585,10 @@ def test_penetrable_0_ttb_num_penetrations(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_2_ttb_num_penetrations(sample_ts):
-    vg = ts2vg.NaturalVG(directed="top_to_bottom", weighted="num_penetrations", penetrable_limit=2)
+def test_penetrable_2_ttb_num_penetrations(sample_ts: list[float]) -> None:
+    vg = ts2vg.NaturalVG(
+        directed="top_to_bottom", weighted="num_penetrations", penetrable_limit=2
+    )
     out_got = vg.build(sample_ts).edges
 
     out_truth = [
@@ -563,7 +603,7 @@ def test_penetrable_2_ttb_num_penetrations(sample_ts):
     assert sorted(out_got) == sorted(out_truth)
 
 
-def test_penetrable_1_adjacency_matrix_upper(sample_ts):
+def test_penetrable_1_adjacency_matrix_upper(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(sample_ts).adjacency_matrix(triangle="upper")
 
@@ -577,7 +617,7 @@ def test_penetrable_1_adjacency_matrix_upper(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees(sample_ts):
+def test_penetrable_1_degrees(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees
 
@@ -586,7 +626,7 @@ def test_penetrable_1_degrees(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees_in(sample_ts):
+def test_penetrable_1_degrees_in(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees_in
 
@@ -595,7 +635,7 @@ def test_penetrable_1_degrees_in(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees_out(sample_ts):
+def test_penetrable_1_degrees_out(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees_out
 
@@ -604,7 +644,7 @@ def test_penetrable_1_degrees_out(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees_in_ltr(sample_ts):
+def test_penetrable_1_degrees_in_ltr(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="left_to_right", penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees_in
 
@@ -613,7 +653,7 @@ def test_penetrable_1_degrees_in_ltr(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees_out_ltr(sample_ts):
+def test_penetrable_1_degrees_out_ltr(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="left_to_right", penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees_out
 
@@ -622,7 +662,7 @@ def test_penetrable_1_degrees_out_ltr(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees_in_ttb(sample_ts):
+def test_penetrable_1_degrees_in_ttb(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="top_to_bottom", penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees_in
 
@@ -631,7 +671,7 @@ def test_penetrable_1_degrees_in_ttb(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_degrees_out_ttb(sample_ts):
+def test_penetrable_1_degrees_out_ttb(sample_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(directed="top_to_bottom", penetrable_limit=1)
     out_got = vg.build(sample_ts).degrees_out
 
@@ -640,16 +680,16 @@ def test_penetrable_1_degrees_out_ttb(sample_ts):
     np.testing.assert_array_equal(out_got, out_truth)
 
 
-def test_penetrable_1_empty(empty_ts):
+def test_penetrable_1_empty(empty_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(empty_ts).edges
 
-    out_truth = []
+    out_truth: list[tuple[int, int]] = []
 
     assert out_got == out_truth
 
 
-def test_penetrable_1_flat_ts(flat_ts):
+def test_penetrable_1_flat_ts(flat_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(flat_ts).edges
 
@@ -664,7 +704,7 @@ def test_penetrable_1_flat_ts(flat_ts):
     assert out_got == out_truth
 
 
-def test_penetrable_1_flat_ts(flat_ts):
+def test_penetrable_2_flat_ts(flat_ts: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=2)
     out_got = vg.build(flat_ts).edges
 
@@ -680,7 +720,7 @@ def test_penetrable_1_flat_ts(flat_ts):
     assert out_got == out_truth
 
 
-def test_penetrable_1_with_xs(sample_ts):
+def test_penetrable_1_with_xs(sample_ts: list[float]) -> None:
     xs = [0.0, 1.0, 2.0, 2.1]
 
     vg = ts2vg.NaturalVG(penetrable_limit=1)
@@ -697,7 +737,7 @@ def test_penetrable_1_with_xs(sample_ts):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1_with_incompatible_xs(sample_ts):
+def test_penetrable_1_with_incompatible_xs(sample_ts: list[float]) -> None:
     xs = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
 
     vg = ts2vg.NaturalVG(penetrable_limit=1)
@@ -706,7 +746,9 @@ def test_penetrable_1_with_incompatible_xs(sample_ts):
         vg.build(sample_ts, xs=xs)
 
 
-def test_penetrable_1_with_non_monotonic_increasing_xs(sample_ts):
+def test_penetrable_1_with_non_monotonic_increasing_xs(
+    sample_ts: list[float],
+) -> None:
     xs = [0.0, 4.0, 2.0, 3.0]
 
     vg = ts2vg.NaturalVG(penetrable_limit=1)
@@ -715,7 +757,9 @@ def test_penetrable_1_with_non_monotonic_increasing_xs(sample_ts):
         vg.build(sample_ts, xs=xs)
 
 
-def test_penetrable_1_with_non_monotonic_increasing_xs_2(sample_ts):
+def test_penetrable_1_with_non_monotonic_increasing_xs_2(
+    sample_ts: list[float],
+) -> None:
     xs = [0.0, 0.0, 2.0, 3.0]
 
     vg = ts2vg.NaturalVG(penetrable_limit=1)
@@ -724,7 +768,7 @@ def test_penetrable_1_with_non_monotonic_increasing_xs_2(sample_ts):
         vg.build(sample_ts, xs=xs)
 
 
-def test_penetrable_1_floating_point_linear(linear_ts_small):
+def test_penetrable_1_floating_point_linear(linear_ts_small: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(linear_ts_small).edges
 
@@ -753,7 +797,7 @@ def test_penetrable_1_floating_point_linear(linear_ts_small):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_2_floating_point_linear(linear_ts_small):
+def test_penetrable_2_floating_point_linear(linear_ts_small: list[float]) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=2)
     out_got = vg.build(linear_ts_small).edges
 
@@ -790,7 +834,9 @@ def test_penetrable_2_floating_point_linear(linear_ts_small):
     assert sorted(sorted(e) for e in out_got) == sorted(sorted(e) for e in out_truth)
 
 
-def test_penetrable_1_floating_point_linear_large(linear_ts_large):
+def test_penetrable_1_floating_point_linear_large(
+    linear_ts_large: Float64Vector,
+) -> None:
     vg = ts2vg.NaturalVG(penetrable_limit=1)
     out_got = vg.build(linear_ts_large).n_edges
 
@@ -799,7 +845,9 @@ def test_penetrable_1_floating_point_linear_large(linear_ts_large):
     assert out_got == out_truth
 
 
-def test_penetrable_100_floating_point_linear_large(linear_ts_large):
+def test_penetrable_100_floating_point_linear_large(
+    linear_ts_large: Float64Vector,
+) -> None:
     n = len(linear_ts_large)
     m = 100
 
@@ -815,12 +863,16 @@ def test_penetrable_100_floating_point_linear_large(linear_ts_large):
     assert out_got == out_truth
 
 
-def test_penetrable_100_floating_point_linear_large_num_penetrations(linear_ts_large):
+def test_penetrable_100_floating_point_linear_large_num_penetrations(
+    linear_ts_large: Float64Vector,
+) -> None:
     n = len(linear_ts_large)
     m = 100
 
     vg = ts2vg.NaturalVG(penetrable_limit=m, weighted="num_penetrations")
-    out_got = vg.build(linear_ts_large).weights.sum()
+    weights = vg.build(linear_ts_large).weights
+    assert weights is not None
+    out_got = sum(weights)
 
     # sum of num_penetrations =  0 * (n - 1) + 1 * (n - 2) + ... + m * (n - (m + 1))
     out_truth = sum((i * (n - (i + 1))) for i in range(m + 1))
@@ -828,7 +880,9 @@ def test_penetrable_100_floating_point_linear_large_num_penetrations(linear_ts_l
     assert out_got == out_truth
 
 
-def test_penetrable_100_floating_point_linear_large_negative(linear_ts_large_negative):
+def test_penetrable_100_floating_point_linear_large_negative(
+    linear_ts_large_negative: Float64Vector,
+) -> None:
     n = len(linear_ts_large_negative)
     m = 100
 
@@ -840,12 +894,16 @@ def test_penetrable_100_floating_point_linear_large_negative(linear_ts_large_neg
     assert out_got == out_truth
 
 
-def test_penetrable_100_floating_point_linear_large_negative_num_penetrations(linear_ts_large_negative):
+def test_penetrable_100_floating_point_linear_large_negative_num_penetrations(
+    linear_ts_large_negative: Float64Vector,
+) -> None:
     n = len(linear_ts_large_negative)
     m = 100
 
     vg = ts2vg.NaturalVG(penetrable_limit=m, weighted="num_penetrations")
-    out_got = vg.build(linear_ts_large_negative).weights.sum()
+    weights = vg.build(linear_ts_large_negative).weights
+    assert weights is not None
+    out_got = sum(weights)
 
     out_truth = sum((i * (n - (i + 1))) for i in range(m + 1))
 

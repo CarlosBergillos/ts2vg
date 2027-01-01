@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0.0", "wheel", "numpy>=2.0", "cython"]
+requires = ["setuptools>=69.0", "wheel", "numpy>=2.0", "cython"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -44,8 +44,10 @@ email = "c.bergillos.v@gmail.com"
 ts2vg = "ts2vg.cli:main"
 
 [project.optional-dependencies]
-tests = [
-    "pytest",
+dev = [
+    "pytest>=9.2",
+    "mypy>=2.4",
+    "black>=26.10",
 ]
 
 [tool.setuptools.packages.find]
@@ -53,3 +55,19 @@ include = ["ts2vg*"]
 
 [tool.setuptools.dynamic]
 version.attr = "ts2vg._version.__version__"
+
+[tool.mypy]
+packages = ["ts2vg"]
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "igraph",
+    "networkx",
+    "snap",
+    "ts2vg.graph._natural",
+    "ts2vg.graph._natural_penetrable",
+    "ts2vg.graph._horizontal",
+    "ts2vg.graph._horizontal_penetrable",
+]
+ignore_missing_imports = true
