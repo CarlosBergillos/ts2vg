@@ -40,7 +40,7 @@ jobs:
           output-dir: dist
         env:
           CIBW_BUILD: ${{ inputs.build_versions }}
-          CIBW_ARCHS_WINDOWS: auto
+          CIBW_ARCHS_WINDOWS: "AMD64"
           CIBW_ARCHS_MACOS: "x86_64 arm64"
           CIBW_ARCHS_LINUX: auto
           CIBW_BUILD_FRONTEND: pip
