@@ -5,8 +5,16 @@ The implementations here do intentionally not make use of any optimizations.
 They aim to be as simple and clear as possible to be used as a reference during tests.
 """
 
+from collections.abc import Sequence
 
-def natural_visibility_graph(ts, xs, penetrable_limit=0):
+from ts2vg.graph.types import Float64Vector
+
+
+def natural_visibility_graph(
+    ts: Sequence[float] | Float64Vector,
+    xs: Sequence[float],
+    penetrable_limit: int = 0,
+) -> list[tuple[int, int]]:
     n = len(ts)
     edges = []
 
@@ -35,7 +43,11 @@ def natural_visibility_graph(ts, xs, penetrable_limit=0):
     return edges
 
 
-def horizontal_visibility_graph(ts, xs, penetrable_limit=0):
+def horizontal_visibility_graph(
+    ts: Sequence[float] | Float64Vector,
+    xs: Sequence[float],
+    penetrable_limit: int = 0,
+) -> list[tuple[int, int]]:
     n = len(ts)
     edges = []
 
