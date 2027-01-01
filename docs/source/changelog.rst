@@ -1,6 +1,18 @@
 Changelog
 =========
 
+**1.3.0**
+---------
+
+*01-01-2027*
+
+Highlights:
+
++ Removed support for Python 3.9 and 3.10.
++ Added type annotations for static type checking.
++ Refactored some internal implementations and improved docstrings and error messages.
+
+
 **1.2.5** 
 ---------
 
