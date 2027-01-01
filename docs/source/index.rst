@@ -6,6 +6,6 @@
    :maxdepth: 2
    :hidden:
 
-   examples
+   examples/index
    api/index
    changelog
