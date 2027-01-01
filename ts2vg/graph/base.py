@@ -55,6 +55,17 @@ class _BuildResult:
     degrees_in: UInt32Vector
     degrees_out: UInt32Vector
 
+    @classmethod
+    def empty(cls) -> Self:
+        return cls(
+            n_vertices=0,
+            n_edges=0,
+            edges=[],
+            degrees=np.zeros(0, dtype=np.uint32),
+            degrees_in=np.zeros(0, dtype=np.uint32),
+            degrees_out=np.zeros(0, dtype=np.uint32),
+        )
+
 
 @dataclass(frozen=True)
 class _BuildResultOnlyDegrees:
@@ -63,6 +74,16 @@ class _BuildResultOnlyDegrees:
     degrees: UInt32Vector
     degrees_in: UInt32Vector
     degrees_out: UInt32Vector
+
+    @classmethod
+    def empty(cls) -> Self:
+        return cls(
+            n_vertices=0,
+            n_edges=0,
+            degrees=np.zeros(0, dtype=np.uint32),
+            degrees_in=np.zeros(0, dtype=np.uint32),
+            degrees_out=np.zeros(0, dtype=np.uint32),
+        )
 
 
 class VG:
@@ -193,22 +214,9 @@ class VG:
         if len(self.ts) == 0:
             # empty time series results in an empty graph
             if only_degrees:
-                self._result = _BuildResultOnlyDegrees(
-                    n_vertices=0,
-                    n_edges=0,
-                    degrees=np.zeros(0, dtype=np.uint32),
-                    degrees_in=np.zeros(0, dtype=np.uint32),
-                    degrees_out=np.zeros(0, dtype=np.uint32),
-                )
+                self._result = _BuildResultOnlyDegrees.empty()
             else:
-                self._result = _BuildResult(
-                    n_vertices=0,
-                    n_edges=0,
-                    edges=[],
-                    degrees=np.zeros(0, dtype=np.uint32),
-                    degrees_in=np.zeros(0, dtype=np.uint32),
-                    degrees_out=np.zeros(0, dtype=np.uint32),
-                )
+                self._result = _BuildResult.empty()
 
             return self
 
@@ -293,10 +301,8 @@ class VG:
         if not self.is_weighted:
             return cast(UnweightedEdgeList, self.edges)
 
-        return [
-            (source_node, target_node)
-            for (source_node, target_node, _) in cast(WeightedEdgeList, self.edges)
-        ]
+        edges = cast(WeightedEdgeList, self.edges)
+        return [(source_node, target_node) for (source_node, target_node, _) in edges]
 
     @property
     def weights(self) -> list[float] | None:
@@ -309,14 +315,15 @@ class VG:
         if not self.is_weighted:
             return None
 
-        return [weight for (_, _, weight) in cast(WeightedEdgeList, self.edges)]
+        edges = cast(WeightedEdgeList, self.edges)
+        return [weight for (_, _, weight) in edges]
 
     @property
     def degrees(self) -> UInt32Vector:
         """
         Degree sequence of the graph.
 
-        An array of degree values for each node in the graph, in the same order as the input time series.
+        A 1D array with degree values for each node in the graph, in the same order as the input time series.
         """
         self._validate_is_built(allow_degrees_only=True)
         assert isinstance(self._result, (_BuildResult, _BuildResultOnlyDegrees))
@@ -325,6 +332,11 @@ class VG:
 
     @property
     def degrees_in(self) -> UInt32Vector:
+        """
+        In-degree sequence of the graph.
+
+        A 1D array with in-degree values for each node in the graph, in the same order as the input time series.
+        """
         self._validate_is_built(allow_degrees_only=True)
         assert isinstance(self._result, (_BuildResult, _BuildResultOnlyDegrees))
 
@@ -332,6 +344,11 @@ class VG:
 
     @property
     def degrees_out(self) -> UInt32Vector:
+        """
+        Out-degree sequence of the graph.
+
+        A 1D array with out-degree values for each node in the graph, in the same order as the input time series.
+        """
         self._validate_is_built(allow_degrees_only=True)
         assert isinstance(self._result, (_BuildResult, _BuildResultOnlyDegrees))
 
@@ -342,7 +359,7 @@ class VG:
         """
         Degree counts of the graph.
 
-        Two arrays `ks`, `cs` are returned.
+        Two 1D arrays `ks`, `cs` are returned.
         `cs[i]` is the number of nodes in the graph that have degree `ks[i]`.
 
         The count of any other degree value not listed in `ks` is 0.
@@ -356,7 +373,7 @@ class VG:
         """
         Degree distribution of the graph.
 
-        Two arrays `ks`, `ps` are returned.
+        Two 1D arrays `ks`, `ps` are returned.
         `ps[i]` is the empirical probability that a node in the graph has degree `ks[i]`.
 
         The probability for any other degree value not listed in `ks` is 0.
@@ -573,4 +590,5 @@ class VG:
     def _compute_graph(
         self, only_degrees: bool
     ) -> tuple[EdgeList, UInt32Vector, UInt32Vector]:
+        # Implemented by subclasses
         raise NotImplementedError()

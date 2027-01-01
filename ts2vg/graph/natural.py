@@ -3,7 +3,8 @@ from numpy.typing import NDArray
 
 from ts2vg.graph._natural import _compute_graph as _compute_graph_dc
 from ts2vg.graph._natural_penetrable import _compute_graph as _compute_graph_pn
-from ts2vg.graph.base import VG, EdgeList
+from ts2vg.graph.base import VG
+from ts2vg.graph.types import EdgeList, UInt32Vector
 
 
 class NaturalVG(VG):
@@ -68,7 +69,7 @@ class NaturalVG(VG):
 
     def _compute_graph(
         self, only_degrees: bool
-    ) -> tuple[EdgeList, NDArray[np.uint32], NDArray[np.uint32]]:
+    ) -> tuple[EdgeList, UInt32Vector, UInt32Vector]:
         if self.penetrable_limit == 0:
             return _compute_graph_dc(
                 self.ts,
