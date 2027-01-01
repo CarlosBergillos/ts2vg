@@ -425,7 +425,7 @@
 <h1>ts2vg.HorizontalVG<a class="headerlink" href="#ts2vg-horizontalvg" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ts2vg.</span></span><span class="sig-name descname"><span class="pre">HorizontalVG</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">directed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weighted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penetrable_limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/horizontal.py#L8-L95"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ts2vg.</span></span><span class="sig-name descname"><span class="pre">HorizontalVG</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">directed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weighted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penetrable_limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/horizontal.py#L10-L96"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG" title="Link to this definition">#</a></dt>
 <dd><p>Horizontal Visibility Graph.</p>
 <p>Used to transform a time series to a Horizontal Visibility Graph.</p>
 <dl class="field-list simple">
@@ -484,10 +484,10 @@ Default <code class="docutils literal notranslate"><span class="pre">0</span></c
 <td><p>Degree sequence of the graph.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#ts2vg.HorizontalVG.degrees_in" title="ts2vg.HorizontalVG.degrees_in"><code class="xref py py-obj docutils literal notranslate"><span class="pre">degrees_in</span></code></a></p></td>
-<td><p></p></td>
+<td><p>In-degree sequence of the graph.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#ts2vg.HorizontalVG.degrees_out" title="ts2vg.HorizontalVG.degrees_out"><code class="xref py py-obj docutils literal notranslate"><span class="pre">degrees_out</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Out-degree sequence of the graph.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#ts2vg.HorizontalVG.edges" title="ts2vg.HorizontalVG.edges"><code class="xref py py-obj docutils literal notranslate"><span class="pre">edges</span></code></a></p></td>
 <td><p>List of edges (links) of the graph.</p></td>
@@ -558,42 +558,46 @@ Default <code class="docutils literal notranslate"><span class="pre">0</span></c
 <p class="rubric">Attribute details</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.degree_counts">
-<span class="sig-name descname"><span class="pre">degree_counts</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L276-L289"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degree_counts" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">degree_counts</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L357-L369"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degree_counts" title="Link to this definition">#</a></dt>
 <dd><p>Degree counts of the graph.</p>
-<p>Two lists <cite>ks</cite>, <cite>cs</cite> are returned.
+<p>Two 1D arrays <cite>ks</cite>, <cite>cs</cite> are returned.
 <cite>cs[i]</cite> is the number of nodes in the graph that have degree <cite>ks[i]</cite>.</p>
 <p>The count of any other degree value not listed in <cite>ks</cite> is 0.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.degree_distribution">
-<span class="sig-name descname"><span class="pre">degree_distribution</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L291-L304"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degree_distribution" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">degree_distribution</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L371-L384"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degree_distribution" title="Link to this definition">#</a></dt>
 <dd><p>Degree distribution of the graph.</p>
-<p>Two lists <cite>ks</cite>, <cite>ps</cite> are returned.
+<p>Two 1D arrays <cite>ks</cite>, <cite>ps</cite> are returned.
 <cite>ps[i]</cite> is the empirical probability that a node in the graph has degree <cite>ks[i]</cite>.</p>
 <p>The probability for any other degree value not listed in <cite>ks</cite> is 0.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.degrees">
-<span class="sig-name descname"><span class="pre">degrees</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L252-L266"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degrees" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">degrees</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L321-L331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degrees" title="Link to this definition">#</a></dt>
 <dd><p>Degree sequence of the graph.</p>
-<p>Return a list of degree values for each node in the graph, in the same order as the input time series.</p>
+<p>A 1D array with degree values for each node in the graph, in the same order as the input time series.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.degrees_in">
-<span class="sig-name descname"><span class="pre">degrees_in</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L268-L270"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degrees_in" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">degrees_in</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L333-L343"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degrees_in" title="Link to this definition">#</a></dt>
+<dd><p>In-degree sequence of the graph.</p>
+<p>A 1D array with in-degree values for each node in the graph, in the same order as the input time series.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.degrees_out">
-<span class="sig-name descname"><span class="pre">degrees_out</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L272-L274"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degrees_out" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">degrees_out</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L345-L355"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.degrees_out" title="Link to this definition">#</a></dt>
+<dd><p>Out-degree sequence of the graph.</p>
+<p>A 1D array with out-degree values for each node in the graph, in the same order as the input time series.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.edges">
-<span class="sig-name descname"><span class="pre">edges</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L197-L209"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.edges" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">edges</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L276-L289"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.edges" title="Link to this definition">#</a></dt>
 <dd><p>List of edges (links) of the graph.</p>
 <p>If the graph is unweighted, a list of tuple pairs <cite>(source_node, target_node)</cite>.
 If the graph is weighted, an iterable of tuple triplets <cite>(source_node, target_node, weight)</cite>.</p>
@@ -602,7 +606,7 @@ If the graph is weighted, an iterable of tuple triplets <cite>(source_node, targ
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.edges_unweighted">
-<span class="sig-name descname"><span class="pre">edges_unweighted</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L211-L226"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.edges_unweighted" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">edges_unweighted</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L291-L305"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.edges_unweighted" title="Link to this definition">#</a></dt>
 <dd><p>List of edges (links) of the graph without including the weights.</p>
 <p>A list of tuple pairs <cite>(source_node, target_node)</cite>.
 For unweighted graphs this is the same as <a class="reference internal" href="#ts2vg.HorizontalVG.edges" title="ts2vg.HorizontalVG.edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">edges</span></code></a>.</p>
@@ -611,33 +615,33 @@ For unweighted graphs this is the same as <a class="reference internal" href="#t
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.is_directed">
-<span class="sig-name descname"><span class="pre">is_directed</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L165-L168"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.is_directed" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">is_directed</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L246-L249"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.is_directed" title="Link to this definition">#</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the graph is directed, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.is_weighted">
-<span class="sig-name descname"><span class="pre">is_weighted</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L170-L173"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.is_weighted" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">is_weighted</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L251-L254"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.is_weighted" title="Link to this definition">#</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the graph is weighted, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.n_edges">
-<span class="sig-name descname"><span class="pre">n_edges</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L182-L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.n_edges" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">n_edges</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L266-L274"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.n_edges" title="Link to this definition">#</a></dt>
 <dd><p>Number of edges (links) in the graph.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.n_vertices">
-<span class="sig-name descname"><span class="pre">n_vertices</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L175-L180"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.n_vertices" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">n_vertices</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L256-L264"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.n_vertices" title="Link to this definition">#</a></dt>
 <dd><p>Number of vertices (nodes) in the graph.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.weights">
-<span class="sig-name descname"><span class="pre">weights</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L237-L250"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.weights" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">weights</span></span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L307-L319"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.weights" title="Link to this definition">#</a></dt>
 <dd><p>Weights of the edges of the graph.</p>
-<p>Return a 1D array containing the weights of the edges of the graph (listed in the same order as in <a class="reference internal" href="#ts2vg.HorizontalVG.edges" title="ts2vg.HorizontalVG.edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">edges</span></code></a>).
+<p>A list of the weights of the edges of the graph (listed in the same order as in <a class="reference internal" href="#ts2vg.HorizontalVG.edges" title="ts2vg.HorizontalVG.edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">edges</span></code></a>).
 <code class="docutils literal notranslate"><span class="pre">None</span></code> if the graph is unweighted.</p>
 </dd></dl>
 
@@ -668,7 +672,7 @@ For unweighted graphs this is the same as <a class="reference internal" href="#t
 <p class="rubric">Method details</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.adjacency_matrix">
-<span class="sig-name descname"><span class="pre">adjacency_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">triangle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_weight_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L306-L374"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.adjacency_matrix" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">adjacency_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">triangle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_weight_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L386-L470"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.adjacency_matrix" title="Link to this definition">#</a></dt>
 <dd><p>Adjacency matrix of the graph.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -684,7 +688,7 @@ otherwise return a binary adjacency matrix.
 Only applicable for weighted graphs.</p>
 <p>Default <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </p></li>
-<li><p><strong>no_weight_value</strong> (<em>float</em>) – <p>The default value used in the matrix for the cases where the nodes are not connected.
+<li><p><strong>no_weight_value</strong> (<em>float</em>) – <p>The value used in the matrix for the cases where the nodes are not connected.
 Only applicable for weighted graphs and when using <code class="docutils literal notranslate"><span class="pre">use_weights=True</span></code>.</p>
 <p>Default <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>.</p>
 </p></li>
@@ -698,28 +702,28 @@ Only applicable for weighted graphs and when using <code class="docutils literal
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.as_igraph">
-<span class="sig-name descname"><span class="pre">as_igraph</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L376-L394"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.as_igraph" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">as_igraph</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L472-L490"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.as_igraph" title="Link to this definition">#</a></dt>
 <dd><p>Return an <a class="reference external" href="https://igraph.org/python/">igraph</a> graph object corresponding to this graph.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">igraph</span></code> package is required.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.as_networkx">
-<span class="sig-name descname"><span class="pre">as_networkx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L396-L418"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.as_networkx" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">as_networkx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L492-L514"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.as_networkx" title="Link to this definition">#</a></dt>
 <dd><p>Return a <a class="reference external" href="https://networkx.github.io/">NetworkX</a> graph object corresponding to this graph.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">networkx</span></code> package is required.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.as_snap">
-<span class="sig-name descname"><span class="pre">as_snap</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L420-L444"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.as_snap" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">as_snap</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L516-L540"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.as_snap" title="Link to this definition">#</a></dt>
 <dd><p>Return a <a class="reference external" href="https://snap.stanford.edu/snappy/">SNAP</a> graph object corresponding to this graph.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">snap</span></code> package is required.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.build">
-<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">only_degrees</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L104-L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.build" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">only_degrees</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L163-L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.build" title="Link to this definition">#</a></dt>
 <dd><p>Compute and build the visibility graph for the given time series.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -741,13 +745,13 @@ Default <code class="docutils literal notranslate"><span class="pre">False</span
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.node_positions">
-<span class="sig-name descname"><span class="pre">node_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L446-L451"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.node_positions" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">node_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L542-L550"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.node_positions" title="Link to this definition">#</a></dt>
 <dd><p>Dictionary with nodes as keys and positions <em>(x, y)</em> as values.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ts2vg.HorizontalVG.summary">
-<span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Visibility</span> <span class="pre">Graph'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L453-L476"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.summary" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Visibility</span> <span class="pre">Graph'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/CarlosBergillos/ts2vg/blob/main/ts2vg/graph/base.py#L562-L588"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ts2vg.HorizontalVG.summary" title="Link to this definition">#</a></dt>
 <dd><p>Prints (or returns) a simple text summary describing the visibility graph.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
