@@ -47,6 +47,12 @@ def _compute_graph(np.float64_t[:] ts, np.float64_t[:] xs, uint directed, uint w
     cdef uint threshold_slope_idx = 0
     cdef double threshold_slope = -INFINITY
 
+    # For the tolerances, x is measured from the first point and in units of the average step,
+    # so that they do not depend on the origin or the unit of `xs` (e.g. timestamps).
+    cdef double x_0 = xs[0]
+    cdef double x_scale = (n - 1) / (xs[n-1] - x_0) if n > 1 else 1.0
+    cdef double tol
+
     cdef weight_func_type weight_func = _get_weight_func(weighted)
 
     def add_edge(uint i1, uint i2, double x1, double x2, double y1, double y2, double slope, double known_w):
@@ -78,7 +84,7 @@ def _compute_graph(np.float64_t[:] ts, np.float64_t[:] xs, uint directed, uint w
             x_b = xs[i_b]
             y_b = ts[i_b]
             slope = (y_b-y_a) / (x_b-x_a)
-            tol = max(ABS_TOL, REL_TOL * max(fabs(x_a), fabs(x_b), fabs(y_a), fabs(y_b)))
+            tol = max(ABS_TOL, REL_TOL * max((max(x_a, x_b) - x_0) * x_scale, fabs(y_a), fabs(y_b))) * x_scale
 
             if _greater(slope, threshold_slope, tol):
                 if weighted == _WEIGHTED_NUM_PENETRATIONS:

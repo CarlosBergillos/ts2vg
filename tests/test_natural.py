@@ -753,3 +753,22 @@ def test_floating_point_linear_large_negative(
     out_truth = len(linear_ts_large_negative) - 1
 
     assert out_got == out_truth
+
+
+@pytest.mark.parametrize(
+    "x_0, step",
+    [
+        (0.0, 1e-6),
+        (1.7e9, 60.0),  # timestamps in seconds
+        (1.7e18, 60e9),  # timestamps in nanoseconds
+    ],
+)
+def test_xs_origin_and_unit(x_0: float, step: float) -> None:
+    ts = [3.0, 1.0, 2.0, 0.5, 2.25, 1.0, 2.5, 4.0]
+    xs = [x_0 + step * i for i in range(len(ts))]
+
+    out_got = ts2vg.NaturalVG().build(ts, xs).edges
+    out_truth = ts2vg.NaturalVG().build(ts).edges
+
+    assert sorted(out_got) == sorted(out_truth)
+    assert sorted(out_truth) == sorted(naive_nvg(ts, range(len(ts))))
