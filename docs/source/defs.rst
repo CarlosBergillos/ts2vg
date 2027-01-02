@@ -2,7 +2,7 @@
 
    <span class="ts2vg" style="font-weight: bolder">ts2vg</span>
 
-.. |cover| image:: images/cover_vg.png
+.. |cover| image:: images/cover.png
    :width: 100 %
    :alt: Example plot of a visibility graph
 
