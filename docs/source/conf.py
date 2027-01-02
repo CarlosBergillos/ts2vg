@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.abspath("../../"))
 import ts2vg
 
 project = "ts2vg"
-copyright = "2025, Carlos Bergillos"
+copyright = "2027, Carlos Bergillos"
 author = "Carlos Bergillos"
 release = ts2vg.__version__
 version = ts2vg.__version__
